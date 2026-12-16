@@ -308,7 +308,7 @@ pub fn decipher_args(args: Vec<String>) {
             std::process::exit(0);
         }
         "-ver" => {
-            println!("NeoBucheshell Version 1.1.0");
+            println!("NeoBucheshell Version 1.1.1");
             std::process::exit(0)
         }
         _ => {}
