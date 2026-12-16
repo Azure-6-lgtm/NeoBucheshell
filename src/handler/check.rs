@@ -1,5 +1,6 @@
 //import necessary crates
 use crate::logger::buchelog::{log_error, log_info, log_warn};
+use crate::strap::init;
 use crate::utils::alias;
 use crate::utils::run;
 use colored::*;
@@ -96,6 +97,7 @@ pub fn checkcmd(input_command: &str) {
     let shellpath = format!("{}{}", SHELLPATH, cmd);
     let cargopath = format!("{}{}", CARGOPATH, cmd);
     let termuxcargopath = format!("{}{}", TERMUXCARGOPATH, cmd);
+    let custompath = format!("{}{}", init::get_custom_path(), cmd);
 
     let mut command_to_run = if Path::new(&termuxpath).is_file() && !checkforbuiltin(cmd) {
         log_info(&format!("Ran command successfully {}", termuxpath));
@@ -110,10 +112,12 @@ pub fn checkcmd(input_command: &str) {
         log_info(&format!("Ran command successfully {}", shellpath));
         Command::new(&cargopath)
     } else if Path::new(&termuxcargopath).is_file() && !checkforbuiltin(cmd) {
-		log_info(&format!("Ran command successfilly {}", shellpath));
-		Command::new(&termuxcargopath)
-    }
-    else {
+        log_info(&format!("Ran command successfilly {}", shellpath));
+        Command::new(&termuxcargopath)
+    } else if Path::new(&custompath).is_file() && !checkforbuiltin(cmd) {
+        log_info(&format!("Ran command succesfully {}", shellpath));
+        Command::new(&custompath)
+    } else {
         checkutils(cmd, &cmdargs);
         log_warn("Passing unknown command to utils checker");
         return;
@@ -141,13 +145,14 @@ pub fn checkcmd(input_command: &str) {
     // Execute
     // -----------------
     match command_to_run.status() {
-        Ok(something) => { 
-        log_info(&format!("Command ran successfully with status: {}", something))
-         },
-         
+        Ok(something) => log_info(&format!(
+            "Command ran successfully with status: {}",
+            something
+        )),
+
         Err(e) => {
             log_error(&format!("Command failed with status {}", e));
-        },
+        }
     };
 }
 

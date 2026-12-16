@@ -8,8 +8,8 @@ Be careful while editing this
 use crate::handler::check;
 use crate::logger::buchelog::log_info;
 use chrono::Local;
-use rustyline::DefaultEditor;
 use rustyline::error::ReadlineError;
+use rustyline::DefaultEditor;
 use std::env;
 use std::fs;
 use std::io::{self, Write};
@@ -36,7 +36,7 @@ fn print_os() -> String {
 
 fn get_shell_version() -> String {
     //I fucking made this because i had it in a fucking dream i fucking saw yesterday
-    String::from("1.1.0")
+    String::from("1.1.1")
 }
 
 fn get_display_dir() -> String {
@@ -58,6 +58,22 @@ fn get_config_file() -> String {
     //Although we can harcode the config file to "~/.neobucherc" . This is necessary as std::fs does not fucking know what is "~"
     let home = env::var("HOME").unwrap();
     format!("{}/.neobucherc", home) //This used to be .bucherc
+}
+
+pub fn get_custom_path() -> String {
+    let content = match fs::read_to_string(get_config_file()) {
+        Ok(val) => val,
+        Err(e) => return String::from("/bin"),
+    };
+    for line in content.lines() {
+        let line = line.trim();
+
+        if let Some(custom) = line.strip_prefix("custom_path =") {
+            return custom.trim().to_string();
+        }
+    }
+
+    String::from("/bin")
 }
 
 fn get_prompt() -> String {
