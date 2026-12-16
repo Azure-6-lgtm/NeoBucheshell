@@ -37,7 +37,7 @@ pub fn aboutbsh() {
 }
 
 pub fn bshversion() {
-    println!("NeoBucheshell version 1.1.0 release");
+    println!("NeoBucheshell version 1.1.1 release");
 }
 
 pub fn help() {
