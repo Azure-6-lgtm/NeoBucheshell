@@ -33,7 +33,17 @@ Just like prompt. Aliases can be set in **~/.neobucherc** <br>
 These Aliases are fundamentally similiar to the aliases in Bash or Fish but the syntax is different
 
 ## Alias Configuration Syntax
-The syntax for configuring Alias is ->
-```alias {name of command} = {command that will be actually executed}```
+The syntax for configuring Alias is -> <br>
+```alias {name of command} = {command that will be actually executed}``` <br>
 For example <br>
-```alias la = ls -la```
+```alias la = ls -la``` <br>
+
+## Setting custom path
+
+In NeoBucheshell 1.1.1, the ability to add custom path like in other shells has been added <br> Although, it is not final and to be changed in the next release
+
+## Custom Path Syntax
+The syntax for configuring custom path is -> <br>
+``` custom_path = {custom_path} ``` <br>
+For example <br>
+``` custom_path = /data/data/com.termux/files/home/hexel/ ```
